@@ -8,6 +8,7 @@ if [ ! -f "$DATA_DIR/purpur-server.jar" ]; then
   echo "[entrypoint] Empty volume detected, seeding from image with current world/plugins/config..."
   cp -a "$SEED_DIR"/. "$DATA_DIR"/
   touch "$DATA_DIR/.world-restored-26.2"
+  touch "$DATA_DIR/.world-reset-2026-12-26"
 fi
 
 # One-time downgrade 26.3 -> 26.2: the live world was opened by 26.3 and 26.2 can't load it safely.
@@ -18,6 +19,17 @@ if [ ! -f "$DATA_DIR/.world-restored-26.2" ]; then
   if [ -d "$DATA_DIR/world" ]; then mv "$DATA_DIR/world" "$BACKUP"; fi
   cp -a "$SEED_DIR/world" "$DATA_DIR/world"
   touch "$DATA_DIR/.world-restored-26.2"
+fi
+
+# One-time world reset (2026-12-26): move the world aside as a backup so the server generates a
+# fresh one from level-seed in server.properties. Plugins and their data stay. Runs once (marker file).
+if [ ! -f "$DATA_DIR/.world-reset-2026-12-26" ]; then
+  if [ -d "$DATA_DIR/world" ]; then
+    BACKUP="$DATA_DIR/world-backup-$(date +%Y%m%d-%H%M%S)"
+    echo "[entrypoint] Resetting world; old world moved to $BACKUP"
+    mv "$DATA_DIR/world" "$BACKUP"
+  fi
+  touch "$DATA_DIR/.world-reset-2026-12-26"
 fi
 
 # purpur.yml (incl. startup-commands) always tracks git, even on an already-seeded volume,
