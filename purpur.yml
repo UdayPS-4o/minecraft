@@ -36,7 +36,7 @@ settings:
   use-alternate-keepalive: false
   disable-give-dropping: false
   startup-commands:
-  - gamerule playersSleepingPercentage 1
+  - gamerule players_sleeping_percentage 1
   bee-count-payload: false
   clamp-attributes: true
   player-deaths-always-show-item: false
