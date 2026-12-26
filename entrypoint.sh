@@ -40,6 +40,11 @@ fi
 # The Purpur jar also tracks the image, so changing PURPUR_MC_VERSION in the Dockerfile takes effect.
 cp "$SEED_DIR/purpur-server.jar" "$DATA_DIR/purpur-server.jar"
 
+# The server list icon tracks git too.
+if [ -f "$SEED_DIR/server-icon.png" ]; then
+  cp "$SEED_DIR/server-icon.png" "$DATA_DIR/server-icon.png"
+fi
+
 cd "$DATA_DIR"
 
 if [ -n "$RCON_PASSWORD" ]; then
